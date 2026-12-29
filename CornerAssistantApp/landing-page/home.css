@@ -94,7 +94,7 @@ h3 { font-size: 19px; line-height: 1.5; }
 @keyframes slide { from { transform: translate(-110%, 60%); } }
 
 .end { min-height: 560px; }
-.end .copy { margin-left: max(0px, 50vw - 584px); }
+.end .copy { margin-left: max(0px, 50vw - 584px); max-width: min(600px, 100% - 558px - max(0px, 50vw - 584px)); }
 .end h2 { font-size: clamp(34px, 4.4vw, 58px); }
 .end .panel { left: auto; right: 14px; bottom: auto; top: 58px; height: 750px; animation: none; }
 .end .zone { left: auto; right: 1px; }
@@ -193,7 +193,7 @@ footer p + p { margin-top: 10px; }
 @media (max-width: 960px) {
     .sections { display: none !important; }
     .desk { display: block; min-height: 0; padding: 52px 24px 0; }
-    .desk .copy { margin: 0 auto; max-width: 640px; }
+    .desk .copy, .end .copy { margin: 0 auto; max-width: 640px; }
     .desk .panel, .end .panel { position: relative; inset: auto; height: auto; width: min(528px, 100%); margin: 44px 0 0 -8px; bottom: 10px; }
     .end .panel { margin: 44px -8px -174px auto; }
     .how, .search { grid-template-columns: 1fr; gap: 56px; }

@@ -41,7 +41,7 @@ COPY = {
         "h1": ["画面の角に、", "小さなブラウザ。"],
         "lead": "Corner Peekは、画面の角にカーソルを寄せると小さなブラウザが開くMacアプリです。調べものが済んだら、パネルの外側をクリックするだけで隠れます。",
         "facts": "¥1,000（買い切り）・macOS 15以降・登録不要",
-        "alt_web": "Corner Peekのパネル。左端に固定したサイトのアイコンが並び、ウィキペディアの「抹茶」のページを表示している",
+        "alt_web": "Corner Peekのパネル。左端に固定したサイトのアイコンが並び、iPhoneアプリ「にゃん蔵庫」の公式サイトを表示している",
         "alt_search": "Corner Peekの検索画面。「東京 天気」と入力し、検索候補が並んでいる",
         "how_title": ["寄せて開く。", "外をクリックして隠す。"],
         "steps": [
@@ -117,7 +117,7 @@ COPY = {
         "support_link": "サポート",
         "end_title": ["ちょっと調べて、", "すぐ戻る。"],
         "price_note": "価格は日本のMac App Storeでの税込価格です（2026年12月29日時点）。",
-        "legal": "画面はCorner Peek 1.0.1で撮影しました。表示中のページはウィキペディアの記事「抹茶」です（文章はCC BY-SA 4.0、写真はEvanhoever撮影・CC BY-SA 4.0）。ChatGPT、Google、Slack、Notion、ウィキペディアの各提供元とは関係ありません。Mac、macOS、Safari、Mac App StoreはApple Inc.の商標です。",
+        "legal": "画面はCorner Peek 1.0.1で撮影しました。表示中のページは、同じ開発者のiPhoneアプリ「にゃん蔵庫」の公式サイトです。ChatGPT、Google、Slack、Notionの各提供元とは関係ありません。Mac、macOS、Safari、Mac App StoreはApple Inc.の商標です。",
         "features": ["画面の4つの角から1つを選んで開くパネル", "キーワード検索とURL入力", "タブ", "よく使うサイトの固定", "パネルの大きさの変更"],
     },
     "en": {
@@ -134,7 +134,7 @@ COPY = {
         "h1": ["A small browser", "in the corner", "of your screen."],
         "lead": "Corner Peek is a Mac app that opens a small browser when you move the cursor to a corner of the screen. Look something up, then click outside the panel to put it away.",
         "facts": "$5.99, one-time purchase · macOS 15 or later · No account",
-        "alt_web": "The Corner Peek panel, with pinned site icons down the left edge and the Wikipedia article on Tokyo Station open",
+        "alt_web": "The Corner Peek panel, with pinned site icons down the left edge and the website of the iPhone app Nyanzoko open",
         "alt_search": "Corner Peek’s search screen with “tokyo weather” typed in and a list of suggestions",
         "how_title": ["Move in to open.", "Click away to hide."],
         "steps": [
@@ -210,7 +210,7 @@ COPY = {
         "support_link": "Support",
         "end_title": ["Look it up.", "Get back to it."],
         "price_note": "Price on the US Mac App Store as of December 29, 2026. Prices vary by country, and tax may be added.",
-        "legal": "Screens captured in Corner Peek 1.0.1. The page shown is a Wikipedia article (text: CC BY-SA 4.0; photo: MaedaAkihiko, CC BY-SA 4.0). Corner Peek is not affiliated with ChatGPT, Google, Slack, Notion or Wikipedia. Mac, macOS, Safari and Mac App Store are trademarks of Apple Inc.",
+        "legal": "Screens captured in Corner Peek 1.0.1. The page shown is the website of Nyanzoko, an iPhone app by the same developer. Corner Peek is not affiliated with ChatGPT, Google, Slack or Notion. Mac, macOS, Safari and Mac App Store are trademarks of Apple Inc.",
         "features": ["A panel that opens from one of the four screen corners", "Keyword search and URL entry", "Tabs", "Pinned sites", "Resizable panel"],
     },
     "zh-hans": {
@@ -227,7 +227,7 @@ COPY = {
         "h1": ["隐于无形，", "触手可及。"],
         "lead": "Corner Peek 是一款 Mac 轻量浏览器。把鼠标移到屏幕角落，面板即刻滑出，可以搜索、打开网页、直达常用网站。用完在面板外点一下，它就收起来。",
         "facts": "¥38 一次买断 · macOS 15 或更高版本 · 无需账号",
-        "alt_web": "Corner Peek 面板，左侧是固定网站的图标，正在显示维基百科的“东京站”条目",
+        "alt_web": "Corner Peek 面板，左侧是固定网站的图标，正在显示 iPhone 应用“にゃん蔵庫”的官网",
         "alt_search": "Corner Peek 的搜索画面，输入了“东京 天气”，下方列出搜索建议",
         "how_title": ["移到角落就打开，", "点一下外面就收起"],
         "steps": [
@@ -303,7 +303,7 @@ COPY = {
         "support_link": "技术支持",
         "end_title": ["把 Corner Peek", "放进菜单栏"],
         "price_note": "价格为中国区 Mac App Store 售价（截至 2026 年 12 月 29 日），其他地区价格不同。",
-        "legal": "画面使用 Corner Peek 1.0.1 截取。显示的页面是维基百科条目（文字：CC BY-SA 4.0；照片：MaedaAkihiko，CC BY-SA 4.0）。本应用与 ChatGPT、Google、Slack、Notion、维基百科的提供方没有关联。Mac、macOS、Safari 和 Mac App Store 是 Apple Inc. 的商标。",
+        "legal": "画面使用 Corner Peek 1.0.1 截取。显示的页面是同一开发者的 iPhone 应用“にゃん蔵庫”的官网。本应用与 ChatGPT、Google、Slack、Notion 的提供方没有关联。Mac、macOS、Safari 和 Mac App Store 是 Apple Inc. 的商标。",
         "features": ["从屏幕四个角落之一打开的面板", "关键词搜索和网址输入", "多标签浏览", "固定常用网站", "可调整的面板大小"],
     },
 }
