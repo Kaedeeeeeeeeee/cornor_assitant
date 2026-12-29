@@ -382,6 +382,9 @@ def render(lang: str, prefix: str) -> str:
     data = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c["data_rows"])
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(t)}</p></details>\n" for q, t in c["faq"])
     link_text, link_url = c["apple_link"]
+    # Guide articles exist in Japanese only (landing-page/ja/guide/).
+    guide = f'<p><a href="{prefix}ja/guide/hot-corners/">ホットコーナーの設定とおすすめの使い方</a></p>' if lang == "ja" else ""
+    guide_index = f'<a href="{prefix}ja/guide/">ガイド</a>' if lang == "ja" else ""
 
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
@@ -465,7 +468,7 @@ def render(lang: str, prefix: str) -> str:
 <p class="intro">{e(c['compare_intro'])}</p>
 <table><thead><tr><td></td><th scope="col">{e(a)}</th><th scope="col">{e(b)}</th></tr></thead><tbody>{rows}</tbody></table>
 <div class="pair">
-<div><h3>{e(c['together_title'])}</h3><p>{e(c['together'])}</p><p><a href="{link_url}">{e(link_text)}</a></p></div>
+<div><h3>{e(c['together_title'])}</h3><p>{e(c['together'])}</p><p><a href="{link_url}">{e(link_text)}</a></p>{guide}</div>
 <div><h3>{e(c['off_title'])}</h3><p>{e(c['off'])}</p></div>
 </div>
 </div></section>
@@ -504,7 +507,7 @@ def render(lang: str, prefix: str) -> str:
 </section>
 </main>
 <footer><div class="wrap">
-<p class="links"><a href="{support}">{e(c['support_link'])}</a><a href="{privacy}">{e(c['privacy_link'])}</a><a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>
+<p class="links">{guide_index}<a href="{support}">{e(c['support_link'])}</a><a href="{privacy}">{e(c['privacy_link'])}</a><a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>
 <p>{e(c['price_note'])}</p>
 <p>{e(c['legal'])}</p>
 <p>© 2026 SHIFENG ZHANG</p>
