@@ -19,6 +19,7 @@ BASE_URL = "https://cornerpeek.zhangshifeng.dev/"
 REPO = "Kaedeeeeeeeeee/cornor_assitant"
 PAGES_WORKFLOW = "pages.yml"
 EXPECTED_PAGES_URL = BASE_URL
+EXPECTED_PAGES_CNAME = "cornerpeek.zhangshifeng.dev"
 TEAM_ID = "Y4FV6WUU4V"
 BUNDLE_ID = "com.shifeng.peek"
 EXPECTED_SITEMAP_URLS = {
@@ -302,7 +303,7 @@ def check_github(results: list[CheckResult]) -> None:
         html_url = data.get("html_url")
         build_type = data.get("build_type")
         cname = data.get("cname")
-        if html_url == EXPECTED_PAGES_URL and build_type == "workflow" and cname is None:
+        if html_url == EXPECTED_PAGES_URL and build_type == "workflow" and cname == EXPECTED_PAGES_CNAME:
             add(results, "github_pages", "ok", f"workflow pages at {html_url}")
         else:
             add(results, "github_pages", "blocked", json.dumps(data, ensure_ascii=False))
