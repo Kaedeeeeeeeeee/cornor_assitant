@@ -17,10 +17,16 @@ LANDING_ICON = LANDING_DIR / "assets" / "icon.png"
 SOCIAL_PREVIEW = LANDING_DIR / "assets" / "social-preview.png"
 MANIFEST_PATH = LANDING_DIR / "site.webmanifest"
 LANDING_PAGES = [
-    LANDING_DIR / "index.html",
     LANDING_DIR / "privacy.html",
     LANDING_DIR / "support.html",
 ]
+# Homepages use their own share image: path prefix to the site root, and og-<language>.png.
+HOMEPAGES = {
+    LANDING_DIR / "index.html": ("", "ja"),
+    LANDING_DIR / "ja" / "index.html": ("../", "ja"),
+    LANDING_DIR / "en" / "index.html": ("../", "en"),
+    LANDING_DIR / "zh-hans" / "index.html": ("../", "zh-hans"),
+}
 EXPECTED_SOCIAL_PREVIEW_SIZE = (1200, 630)
 
 
@@ -157,6 +163,20 @@ def validate_landing_page_references(errors: list[str]) -> None:
     for page in LANDING_PAGES:
         text = page.read_text(encoding="utf-8")
         for marker in required:
+            if marker not in text:
+                errors.append(f"{page.relative_to(ROOT)} missing marker: {marker}")
+
+    for page, (prefix, language) in HOMEPAGES.items():
+        text = page.read_text(encoding="utf-8")
+        share_image = LANDING_DIR / "assets" / f"og-{language}.png"
+        if png_size(share_image) != EXPECTED_SOCIAL_PREVIEW_SIZE:
+            errors.append(f"{share_image.relative_to(ROOT)} is not 1200x630")
+        for marker in [
+            f'<link rel="icon" type="image/png" href="{prefix}assets/icon-64.png">',
+            f'<link rel="apple-touch-icon" href="{prefix}assets/icon-180.png">',
+            f'<link rel="manifest" href="{prefix}site.webmanifest">',
+            f'content="https://cornerpeek.zhangshifeng.dev/assets/og-{language}.png"',
+        ]:
             if marker not in text:
                 errors.append(f"{page.relative_to(ROOT)} missing marker: {marker}")
 

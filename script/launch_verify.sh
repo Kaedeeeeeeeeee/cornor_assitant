@@ -116,6 +116,7 @@ log "External launch inputs"
 "$EXTERNAL_INPUTS_VALIDATOR"
 
 log "Local landing UI"
+"$ROOT_DIR/script/build_landing_pages.py" --check
 "$LANDING_LOCAL_VALIDATOR"
 
 log "GitHub Pages workflow"
@@ -214,6 +215,9 @@ if [[ "${SKIP_NETWORK:-0}" != "1" ]]; then
   log "Public landing URLs"
   urls=(
     "https://cornerpeek.zhangshifeng.dev/"
+    "https://cornerpeek.zhangshifeng.dev/ja/"
+    "https://cornerpeek.zhangshifeng.dev/en/"
+    "https://cornerpeek.zhangshifeng.dev/zh-hans/"
     "https://cornerpeek.zhangshifeng.dev/privacy.html"
     "https://cornerpeek.zhangshifeng.dev/support.html"
     "https://cornerpeek.zhangshifeng.dev/robots.txt"

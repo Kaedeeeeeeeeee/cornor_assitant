@@ -4,19 +4,12 @@ const GA_MEASUREMENT_ID =
     document.documentElement.getAttribute("data-ga-measurement-id") ||
     "";
 
+const HOME_PATHS = { zh: "zh-hans/", en: "en/", ja: "ja/" };
 const translations = {
     zh: {
         label: "中",
         htmlLang: "zh-CN",
         meta: {
-            home: {
-                title: "Corner Peek - macOS 屏幕边缘的轻量浏览器",
-                description: "Corner Peek 是一款 macOS 菜单栏轻量浏览器。把鼠标移到热角，即可滑出面板，搜索、打开网页和访问常用网站。",
-                ogTitle: "Corner Peek - macOS 屏幕边缘的轻量浏览器",
-                ogDescription: "把鼠标移到热角，快速打开搜索、网页和常用站点，用完即收起。",
-                twitterTitle: "Corner Peek - macOS 屏幕边缘的轻量浏览器",
-                twitterDescription: "把鼠标移到热角，快速打开搜索、网页和常用站点，用完即收起。"
-            },
             privacy: {
                 title: "Corner Peek 隐私政策",
                 description: "了解 Corner Peek macOS 应用如何处理本地数据、网页访问、搜索请求和官网分析。",
@@ -36,47 +29,9 @@ const translations = {
         },
         text: {
             navHome: "首页",
-            navHow: "玩法",
-            navFeatures: "功能",
             navPrivacy: "隐私",
             navSupport: "技术支持",
             fSupport: "技术支持",
-            eyebrow: "macOS 菜单栏工具",
-            heroTitle: "隐于无形，触手可及。",
-            heroSub: "把鼠标移到热角，Corner Peek 即刻从屏幕边缘滑出。搜索、打开网页、直达常用网站，用完即收起。",
-            ctaTop: "即将登陆",
-            heroSecondary: "看看怎么用",
-            req: "需要 macOS 15.0 或更高版本",
-            scFile: "文件",
-            scEdit: "编辑",
-            scView: "显示",
-            scQuery: "swiftui 动画",
-            scSug1: "swiftui 动画 教程",
-            scSug2: "withAnimation 用法",
-            scSug3: "matchedGeometryEffect",
-            howTitle: "一个手势，三步完成",
-            step1t: "移到边缘",
-            step1d: "把鼠标推到你设置的热角，不需要快捷键，也不需要先点击。",
-            step2t: "唤出面板",
-            step2d: "Corner Peek 从边缘滑出，搜索框自动聚焦，可以直接输入关键词或网址。",
-            step3t: "用完即走",
-            step3d: "完成浏览或搜索后，面板自动收起，桌面重新回到清爽状态。",
-            featTitle: "为专注而生的小工具",
-            f1t: "边缘滑出面板",
-            f1d: "从菜单栏安静待命，到屏幕边缘快速出现，适合临时搜索和短时间浏览。",
-            f2t: "快捷搜索",
-            f2d: "在面板里输入关键词或网址，快速搜索或直接打开网页。",
-            f3t: "多标签浏览",
-            f3d: "内置轻量 WebKit 浏览器，支持多标签页管理，不必切换到完整浏览器窗口。",
-            f4t: "常用网站",
-            f4d: "固定每天会打开的网站，一键回到 AI 工具、文档、团队沟通和工作页面。",
-            privTitle: "你的数据，只属于你",
-            privSub: "Corner Peek 不需要账号，应用偏好和固定站点保存在你的 Mac 本地。网页访问和搜索请求直接发往对应网站或默认搜索服务。",
-            priv1: "上传到我们的服务器",
-            priv2: "App 内分析埋点",
-            priv3: "账号登录",
-            finalTitle: "把 Corner Peek 放进菜单栏",
-            finalSub: "安静地待命，需要时一推即到。即将登陆 Mac App Store。",
             privacyHeroTitle: "隐私政策",
             privacyHeroSub: "Corner Peek 的原则很简单：应用里的个人使用数据留在你的 Mac 上。官网分析与 App 本身分开处理。",
             lastUpdated: "最后更新：2026 年 12 月 29 日",
@@ -97,9 +52,9 @@ const translations = {
             supportHeroTitle: "技术支持",
             supportHeroSub: "这里整理了 Corner Peek 首发版本最常见的使用问题。需要人工支持时，可以直接发邮件。",
             q1Title: "如何唤出 Corner Peek 面板？",
-            q1Body: "把鼠标移到你设置的热角，Corner Peek 会从屏幕边缘滑出。默认热角可以在应用设置里调整。",
+            q1Body: "把鼠标移到你设置的热角，Corner Peek 会从屏幕边缘滑出。初始是左下角，右键点击菜单栏图标，在“热角设置”里可以更改。",
             q2Title: "如何隐藏或固定面板？",
-            q2Body: "完成操作后移开鼠标，面板会自动收起。需要临时停留时，可以使用面板里的固定按钮。",
+            q2Body: "在面板外点一下，或点击菜单栏图标，面板就会收起。只移开鼠标不会收起。想让它一直开着，可以点面板左上角的图钉。",
             q3Title: "如何搜索或打开网址？",
             q3Body: "在面板搜索框输入关键词并按回车即可搜索；输入完整网址时，Corner Peek 会直接打开对应网页。",
             q4Title: "如何管理常用网站？",
@@ -118,14 +73,6 @@ const translations = {
         label: "EN",
         htmlLang: "en",
         meta: {
-            home: {
-                title: "Corner Peek - A Lightweight Browser from the macOS Screen Edge",
-                description: "Corner Peek is a lightweight macOS menu bar browser. Move your cursor to a hot corner to slide out search, web pages, and pinned sites.",
-                ogTitle: "Corner Peek - A Lightweight Browser from the macOS Screen Edge",
-                ogDescription: "Move your cursor to a hot corner, open search or a site, then tuck the panel away.",
-                twitterTitle: "Corner Peek - A Lightweight Browser from the macOS Screen Edge",
-                twitterDescription: "Move your cursor to a hot corner, open search or a site, then tuck the panel away."
-            },
             privacy: {
                 title: "Corner Peek Privacy Policy",
                 description: "Learn how Corner Peek for macOS handles local data, web browsing, search requests, and website analytics.",
@@ -145,47 +92,9 @@ const translations = {
         },
         text: {
             navHome: "Home",
-            navHow: "How it works",
-            navFeatures: "Features",
             navPrivacy: "Privacy",
             navSupport: "Support",
             fSupport: "Support",
-            eyebrow: "macOS menu bar utility",
-            heroTitle: "Out of sight. Right when you need it.",
-            heroSub: "Move your cursor to a hot corner and Corner Peek slides out from the screen edge. Search, open pages, and jump to pinned sites, then tuck it away.",
-            ctaTop: "Coming soon to",
-            heroSecondary: "See how it works",
-            req: "Requires macOS 15.0 or later",
-            scFile: "File",
-            scEdit: "Edit",
-            scView: "View",
-            scQuery: "swiftui animation",
-            scSug1: "swiftui animation tutorial",
-            scSug2: "withAnimation examples",
-            scSug3: "matchedGeometryEffect",
-            howTitle: "One gesture, three steps",
-            step1t: "Move to the edge",
-            step1d: "Push your cursor into the hot corner you chose. No keyboard shortcut or first click required.",
-            step2t: "Reveal the panel",
-            step2d: "Corner Peek slides out and focuses the search field so you can type a query or URL immediately.",
-            step3t: "Get back to work",
-            step3d: "After a quick search or browse, the panel tucks away and your desktop stays clear.",
-            featTitle: "A small tool built for focus",
-            f1t: "Edge-triggered panel",
-            f1d: "Quiet in the menu bar, quick from the screen edge when you need a temporary search or browser.",
-            f2t: "Quick search",
-            f2d: "Type a keyword or URL in the panel to search or open a page directly.",
-            f3t: "Tabbed browsing",
-            f3d: "A lightweight WebKit browser with tabs, so you do not need to switch to a full browser window.",
-            f4t: "Pinned sites",
-            f4d: "Pin the sites you open every day and jump back to AI tools, docs, team chat, and work pages.",
-            privTitle: "Your data stays yours",
-            privSub: "Corner Peek does not require an account. App preferences and pinned sites stay on your Mac. Web and search requests go directly to the website or default search service.",
-            priv1: "uploaded to our servers",
-            priv2: "in-app analytics",
-            priv3: "account login",
-            finalTitle: "Put Corner Peek in your menu bar",
-            finalSub: "Quiet until needed, one push away. Coming soon to the Mac App Store.",
             privacyHeroTitle: "Privacy Policy",
             privacyHeroSub: "Corner Peek's rule is simple: personal app data stays on your Mac. Website analytics are handled separately from the app.",
             lastUpdated: "Last updated: December 29, 2026",
@@ -206,9 +115,9 @@ const translations = {
             supportHeroTitle: "Support",
             supportHeroSub: "Common questions for the first release of Corner Peek. For direct help, email support.",
             q1Title: "How do I reveal the Corner Peek panel?",
-            q1Body: "Move your cursor to the hot corner you configured and Corner Peek slides out from the screen edge. The default hot corner can be changed in app settings.",
+            q1Body: "Move your cursor to the hot corner you configured and Corner Peek slides out from the screen edge. It is set to the bottom left at first; right-click the menu bar icon and choose Hot Corner to change it.",
             q2Title: "How do I hide or pin the panel?",
-            q2Body: "Move away when you are done and the panel will tuck itself away. Use the pin control when you need it to stay visible temporarily.",
+            q2Body: "Click outside the panel, or click the menu bar icon, to hide it. Moving the cursor away does not hide it. To keep it open, click the pin at the top left of the panel.",
             q3Title: "How do I search or open a URL?",
             q3Body: "Type a keyword and press Return to search. Type a full URL to open that page directly.",
             q4Title: "How do I manage pinned sites?",
@@ -227,14 +136,6 @@ const translations = {
         label: "日",
         htmlLang: "ja",
         meta: {
-            home: {
-                title: "Corner Peek - macOS の画面端から使える軽量ブラウザ",
-                description: "Corner Peek は macOS のメニューバーに常駐する軽量ブラウザです。ホットコーナーにカーソルを移動すると、検索、Web ページ、固定サイトをすばやく開けます。",
-                ogTitle: "Corner Peek - macOS の画面端から使える軽量ブラウザ",
-                ogDescription: "ホットコーナーから検索やサイトをすばやく開き、使い終わったらしまえます。",
-                twitterTitle: "Corner Peek - macOS の画面端から使える軽量ブラウザ",
-                twitterDescription: "ホットコーナーから検索やサイトをすばやく開き、使い終わったらしまえます。"
-            },
             privacy: {
                 title: "Corner Peek プライバシーポリシー",
                 description: "Corner Peek for macOS のローカルデータ、Web アクセス、検索リクエスト、Web サイト分析の扱いについて説明します。",
@@ -254,47 +155,9 @@ const translations = {
         },
         text: {
             navHome: "ホーム",
-            navHow: "使い方",
-            navFeatures: "機能",
             navPrivacy: "プライバシー",
             navSupport: "サポート",
             fSupport: "サポート",
-            eyebrow: "macOS メニューバーユーティリティ",
-            heroTitle: "ふだんは静かに。必要な時だけすぐに。",
-            heroSub: "ホットコーナーにカーソルを移動すると、Corner Peek が画面端から表示されます。検索、Web ページ、固定サイトをすばやく開き、使い終わったらしまえます。",
-            ctaTop: "近日公開",
-            heroSecondary: "使い方を見る",
-            req: "macOS 15.0 以降が必要です",
-            scFile: "ファイル",
-            scEdit: "編集",
-            scView: "表示",
-            scQuery: "swiftui animation",
-            scSug1: "swiftui animation tutorial",
-            scSug2: "withAnimation examples",
-            scSug3: "matchedGeometryEffect",
-            howTitle: "ひとつの操作で、すぐ使える",
-            step1t: "画面端へ移動",
-            step1d: "設定したホットコーナーにカーソルを移動します。ショートカットや事前クリックは不要です。",
-            step2t: "パネルを表示",
-            step2d: "Corner Peek が画面端から表示され、検索欄にすぐ入力できます。",
-            step3t: "作業に戻る",
-            step3d: "検索や短いブラウズが終わると、パネルはしまわれ、デスクトップはすっきりしたままです。",
-            featTitle: "集中のための小さなツール",
-            f1t: "エッジパネル",
-            f1d: "普段はメニューバーに待機し、必要な時だけ画面端からすばやく表示されます。",
-            f2t: "クイック検索",
-            f2d: "パネルにキーワードや URL を入力して、検索またはページを直接開けます。",
-            f3t: "タブブラウズ",
-            f3d: "WebKit ベースの軽量ブラウザで、フルサイズのブラウザに切り替えずにタブを使えます。",
-            f4t: "固定サイト",
-            f4d: "毎日使う AI ツール、ドキュメント、チームチャット、作業ページをすばやく開けます。",
-            privTitle: "データはあなたのもの",
-            privSub: "Corner Peek はアカウント不要です。アプリ設定と固定サイトは Mac に保存され、Web と検索リクエストは対象サイトまたは既定の検索サービスへ直接送信されます。",
-            priv1: "開発者サーバーへのアップロード",
-            priv2: "アプリ内分析",
-            priv3: "アカウントログイン",
-            finalTitle: "Corner Peek をメニューバーに",
-            finalSub: "必要な時だけ、画面端からすぐに。Mac App Store で近日公開予定です。",
             privacyHeroTitle: "プライバシーポリシー",
             privacyHeroSub: "Corner Peek の方針はシンプルです。アプリ内の個人利用データは Mac に保存され、Web サイト分析はアプリとは別に扱われます。",
             lastUpdated: "最終更新日：2026年12月29日",
@@ -315,9 +178,9 @@ const translations = {
             supportHeroTitle: "サポート",
             supportHeroSub: "Corner Peek 初回リリースでよくある質問です。直接のサポートが必要な場合はメールでご連絡ください。",
             q1Title: "Corner Peek パネルを表示するには？",
-            q1Body: "設定したホットコーナーにカーソルを移動すると、Corner Peek が画面端から表示されます。既定のホットコーナーはアプリ設定で変更できます。",
+            q1Body: "設定したホットコーナーにカーソルを移動すると、Corner Peek が画面端から表示されます。最初は左下です。メニューバーのアイコンを右クリックして「ホットコーナー」から変えられます。",
             q2Title: "パネルを隠す、または固定するには？",
-            q2Body: "操作が終わったらカーソルを離すと、パネルは自動的にしまわれます。一時的に表示したままにしたい場合は固定ボタンを使います。",
+            q2Body: "パネルの外側をクリックするか、メニューバーのアイコンをクリックすると隠れます。カーソルを離すだけでは隠れません。開いたままにしたいときは、パネル左上のピンを押してください。",
             q3Title: "検索や URL を開くには？",
             q3Body: "キーワードを入力して Return を押すと検索できます。完全な URL を入力すると、そのページを直接開きます。",
             q4Title: "固定サイトを管理するには？",
@@ -343,6 +206,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function getInitialLanguage() {
+    // The homepages link here with ?lang=ja|en|zh so the visitor keeps their language.
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested && translations[requested]) {
+        return requested;
+    }
+
     const saved = localStorage.getItem("peek_lang");
     if (saved && translations[saved]) {
         return saved;
@@ -359,6 +228,10 @@ function setupLanguageSwitcher(currentLanguage) {
         button.setAttribute("aria-pressed", String(button.dataset.lang === currentLanguage));
         button.addEventListener("click", (event) => {
             event.preventDefault();
+            // Drop ?lang= so a reload keeps the language chosen here.
+            const url = new URL(window.location.href);
+            url.searchParams.delete("lang");
+            window.history.replaceState(null, "", url);
             setLanguage(button.dataset.lang, true);
         });
     });
@@ -366,7 +239,7 @@ function setupLanguageSwitcher(currentLanguage) {
 
 function setLanguage(language, shouldTrack) {
     const selected = translations[language] ? language : "zh";
-    const page = document.body.dataset.page || "home";
+    const page = document.body.dataset.page;
     const locale = translations[selected];
 
     localStorage.setItem("peek_lang", selected);
@@ -382,7 +255,11 @@ function setLanguage(language, shouldTrack) {
         if (value) element.textContent = value;
     });
 
-    const pageMeta = locale.meta[page] || locale.meta.home;
+    document.querySelectorAll('.brand, .footer-brand, [data-i18n="navHome"]').forEach((link) => {
+        link.setAttribute("href", HOME_PATHS[selected]);
+    });
+
+    const pageMeta = locale.meta[page];
     document.querySelectorAll("[data-i18n-meta]").forEach((element) => {
         const key = element.getAttribute("data-i18n-meta");
         const value = pageMeta[key];
@@ -434,7 +311,7 @@ function setupTrackedLinks() {
             }
 
             trackEvent(element.dataset.analyticsEvent, {
-                page: document.body.dataset.page || "home",
+                page: document.body.dataset.page,
                 href: element.getAttribute("href") || ""
             });
         });

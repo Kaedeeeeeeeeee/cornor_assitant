@@ -7,6 +7,7 @@
 - `CornerAssistantApp.xcodeproj` defines the Xcode project and scheme.
 - `CornerAssistantApp/Assets.xcassets` stores app icons and asset catalogs; `CornerAssistantApp/*.lproj` holds localized strings.
 - `landing-page/` is a static marketing/support site; `docs/` stores App Store materials.
+- The homepages (`landing-page/index.html`, `ja/`, `en/`, `zh-hans/`) are generated: edit the copy in `script/build_landing_pages.py` and run it. `landing-templates/` holds unpublished article templates.
 - `build/` and `*.xcarchive` are build artifacts; do not edit or commit changes there.
 
 ## Build, Test, and Development Commands

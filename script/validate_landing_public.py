@@ -11,8 +11,13 @@ from html.parser import HTMLParser
 
 
 BASE_URL = "https://cornerpeek.zhangshifeng.dev/"
+LANGUAGES = {"ja": "ja", "en": "en", "zh-hans": "zh-Hans"}
+EXPECTED_ALTERNATES = {
+    **{hreflang: f"{BASE_URL}{path}/" for path, hreflang in LANGUAGES.items()},
+    "x-default": f"{BASE_URL}ja/",
+}
 EXPECTED_URLS = {
-    BASE_URL,
+    *(f"{BASE_URL}{path}/" for path in LANGUAGES),
     f"{BASE_URL}privacy.html",
     f"{BASE_URL}support.html",
 }
@@ -39,6 +44,7 @@ class LandingHTMLParser(HTMLParser):
         self._ld_buffer: list[str] = []
         self.meta: dict[str, str] = {}
         self.links: dict[str, str] = {}
+        self.alternates: dict[str, str] = {}
         self.ld_json: list[str] = []
         self.text: list[str] = []
 
@@ -55,7 +61,9 @@ class LandingHTMLParser(HTMLParser):
         elif tag == "link":
             rel = attrs_dict.get("rel")
             href = attrs_dict.get("href")
-            if rel and href:
+            if rel == "alternate" and href:
+                self.alternates[attrs_dict.get("hreflang", "")] = href
+            elif rel and href:
                 self.links[rel] = href
         elif tag == "script" and attrs_dict.get("type") == "application/ld+json":
             self._in_ld_json = True
@@ -102,8 +110,9 @@ def png_size(data: bytes, label: str) -> tuple[int, int]:
     return struct.unpack(">II", data[16:24])
 
 
-def validate_homepage(errors: list[str]) -> None:
-    html = fetch_text(BASE_URL)
+def validate_homepage(url: str, canonical: str, errors: list[str]) -> None:
+    print(f"landing.page: {url}")
+    html = fetch_text(url)
     parser = LandingHTMLParser()
     parser.feed(html)
 
@@ -112,8 +121,10 @@ def validate_homepage(errors: list[str]) -> None:
     print(f"landing.description: {parser.meta.get('description')}")
     print(f"landing.twitter_card: {parser.meta.get('twitter:card')}")
 
-    if parser.links.get("canonical") != BASE_URL:
-        errors.append("homepage canonical URL does not match production URL")
+    if parser.links.get("canonical") != canonical:
+        errors.append(f"{url} canonical URL is not {canonical}")
+    if parser.alternates != EXPECTED_ALTERNATES:
+        errors.append(f"{url} hreflang links do not match: {parser.alternates}")
     if not parser.meta.get("description"):
         errors.append("homepage meta description is missing")
     if not parser.meta.get("og:title"):
@@ -141,8 +152,8 @@ def validate_homepage(errors: list[str]) -> None:
         print(f"landing.jsonld.applicationCategory: {app.get('applicationCategory')}")
         if app.get("name") != "Corner Peek":
             errors.append("homepage JSON-LD name is not Corner Peek")
-        if app.get("applicationCategory") != "Productivity":
-            errors.append("homepage JSON-LD applicationCategory is not Productivity")
+        if app.get("applicationCategory") != "BrowserApplication":
+            errors.append("homepage JSON-LD applicationCategory is not BrowserApplication")
         if app.get("operatingSystem") != "macOS 15.0 or later":
             errors.append("homepage JSON-LD operatingSystem does not match macOS 15.0+")
 
@@ -226,7 +237,9 @@ def validate_manifest_and_analytics(errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
     try:
-        validate_homepage(errors)
+        validate_homepage(BASE_URL, f"{BASE_URL}ja/", errors)
+        for path in LANGUAGES:
+            validate_homepage(f"{BASE_URL}{path}/", f"{BASE_URL}{path}/", errors)
         validate_robots_and_sitemap(errors)
         validate_manifest_and_analytics(errors)
     except Exception as exc:  # noqa: BLE001 - this is a CLI verifier.
