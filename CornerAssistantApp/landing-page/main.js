@@ -228,6 +228,10 @@ function setupLanguageSwitcher(currentLanguage) {
         button.setAttribute("aria-pressed", String(button.dataset.lang === currentLanguage));
         button.addEventListener("click", (event) => {
             event.preventDefault();
+            // Drop ?lang= so a reload keeps the language chosen here.
+            const url = new URL(window.location.href);
+            url.searchParams.delete("lang");
+            window.history.replaceState(null, "", url);
             setLanguage(button.dataset.lang, true);
         });
     });

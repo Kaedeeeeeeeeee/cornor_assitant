@@ -223,6 +223,9 @@ async function validateLanguageSwitching(page) {
     await expectOK(page, `${baseURL}support.html?lang=${expectation.lang}`);
     await check(expectation, "URL");
   }
+  await page.click('button[data-lang="en"]');
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await check(expectations[1], "button after a ?lang= link, then reload");
 }
 
 async function validateStaticAssets(page) {
