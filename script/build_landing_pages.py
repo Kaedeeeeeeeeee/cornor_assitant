@@ -41,7 +41,7 @@ COPY = {
         "h1": ["画面の角に、", "小さなブラウザ。"],
         "lead": "Corner Peekは、画面の角にカーソルを寄せると小さなブラウザが開くMacアプリです。調べものが済んだら、パネルの外側をクリックするだけで隠れます。",
         "facts": "¥1,000（買い切り）・macOS 15以降・登録不要",
-        "alt_web": "Corner Peekのパネル。左端に固定したサイトのアイコンが並び、ウィキペディアの「東京駅」のページを表示している",
+        "alt_web": "Corner Peekのパネル。左端に固定したサイトのアイコンが並び、ウィキペディアの「抹茶」のページを表示している",
         "alt_search": "Corner Peekの検索画面。「東京 天気」と入力し、検索候補が並んでいる",
         "how_title": ["寄せて開く。", "外をクリックして隠す。"],
         "steps": [
@@ -117,7 +117,7 @@ COPY = {
         "support_link": "サポート",
         "end_title": ["ちょっと調べて、", "すぐ戻る。"],
         "price_note": "価格は日本のMac App Storeでの税込価格です（2026年12月29日時点）。",
-        "legal": "画面はCorner Peek 1.0.1で撮影しました。表示中のページはウィキペディアの記事です（文章はCC BY-SA 4.0、写真はMaedaAkihiko撮影・CC BY-SA 4.0、地図は© OpenStreetMap contributors）。ChatGPT、Google、Slack、Notion、ウィキペディアの各提供元とは関係ありません。Mac、macOS、Safari、Mac App StoreはApple Inc.の商標です。",
+        "legal": "画面はCorner Peek 1.0.1で撮影しました。表示中のページはウィキペディアの記事「抹茶」です（文章はCC BY-SA 4.0、写真はEvanhoever撮影・CC BY-SA 4.0）。ChatGPT、Google、Slack、Notion、ウィキペディアの各提供元とは関係ありません。Mac、macOS、Safari、Mac App StoreはApple Inc.の商標です。",
         "features": ["画面の4つの角から1つを選んで開くパネル", "キーワード検索とURL入力", "タブ", "よく使うサイトの固定", "パネルの大きさの変更"],
     },
     "en": {
