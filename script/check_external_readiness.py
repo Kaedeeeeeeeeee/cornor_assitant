@@ -23,7 +23,9 @@ EXPECTED_PAGES_CNAME = "cornerpeek.zhangshifeng.dev"
 TEAM_ID = "Y4FV6WUU4V"
 BUNDLE_ID = "com.shifeng.peek"
 EXPECTED_SITEMAP_URLS = {
-    BASE_URL,
+    f"{BASE_URL}ja/",
+    f"{BASE_URL}en/",
+    f"{BASE_URL}zh-hans/",
     f"{BASE_URL}privacy.html",
     f"{BASE_URL}support.html",
 }
@@ -189,6 +191,9 @@ def add(results: list[CheckResult], name: str, status: str, detail: str) -> None
 def check_public_landing(results: list[CheckResult]) -> None:
     urls = [
         BASE_URL,
+        f"{BASE_URL}ja/",
+        f"{BASE_URL}en/",
+        f"{BASE_URL}zh-hans/",
         f"{BASE_URL}privacy.html",
         f"{BASE_URL}support.html",
         f"{BASE_URL}robots.txt",
