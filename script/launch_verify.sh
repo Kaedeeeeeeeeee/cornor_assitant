@@ -213,13 +213,13 @@ if [[ "${SKIP_NETWORK:-0}" != "1" ]]; then
 
   log "Public landing URLs"
   urls=(
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/privacy.html"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/support.html"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/robots.txt"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/sitemap.xml"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/assets/social-preview.png"
-    "https://kaedeeeeeeeeee.github.io/cornor_assitant/analytics-config.js"
+    "https://cornerpeek.zhangshifeng.dev/"
+    "https://cornerpeek.zhangshifeng.dev/privacy.html"
+    "https://cornerpeek.zhangshifeng.dev/support.html"
+    "https://cornerpeek.zhangshifeng.dev/robots.txt"
+    "https://cornerpeek.zhangshifeng.dev/sitemap.xml"
+    "https://cornerpeek.zhangshifeng.dev/assets/social-preview.png"
+    "https://cornerpeek.zhangshifeng.dev/analytics-config.js"
   )
   for url in "${urls[@]}"; do
     curl -fsSI --max-time 20 "$url" >/dev/null || fail "URL not reachable: $url"

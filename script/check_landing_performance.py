@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-DEFAULT_URL = "https://kaedeeeeeeeeee.github.io/cornor_assitant/"
+DEFAULT_URL = "https://cornerpeek.zhangshifeng.dev/"
 DEFAULT_OUTPUT_DIR = Path("/tmp/peek-lighthouse")
 PAGESPEED_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
 LIGHTHOUSE_CATEGORIES = ["performance", "accessibility", "best-practices", "seo"]

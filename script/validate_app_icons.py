@@ -152,7 +152,7 @@ def validate_landing_page_references(errors: list[str]) -> None:
         '<link rel="icon" type="image/png" href="assets/icon.png">',
         '<link rel="apple-touch-icon" href="assets/icon.png">',
         '<link rel="manifest" href="site.webmanifest">',
-        'content="https://kaedeeeeeeeeee.github.io/cornor_assitant/assets/social-preview.png"',
+        'content="https://cornerpeek.zhangshifeng.dev/assets/social-preview.png"',
     ]
     for page in LANDING_PAGES:
         text = page.read_text(encoding="utf-8")
