@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 
-BASE_URL = "https://kaedeeeeeeeeee.github.io/cornor_assitant/"
+BASE_URL = "https://cornerpeek.zhangshifeng.dev/"
 EXPECTED_URLS = {
     BASE_URL,
     f"{BASE_URL}privacy.html",

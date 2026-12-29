@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaedeeeeeeeeee.github.io/cornor_assitant/sitemap.xml
+Sitemap: https://cornerpeek.zhangshifeng.dev/sitemap.xml

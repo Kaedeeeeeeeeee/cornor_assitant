@@ -1,4 +1,4 @@
-const SITE_BASE_URL = "https://kaedeeeeeeeeee.github.io/cornor_assitant/";
+const SITE_BASE_URL = "https://cornerpeek.zhangshifeng.dev/";
 const GA_MEASUREMENT_ID =
     window.PEEK_GA_MEASUREMENT_ID ||
     document.documentElement.getAttribute("data-ga-measurement-id") ||

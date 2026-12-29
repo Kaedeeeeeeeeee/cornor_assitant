@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = "https://kaedeeeeeeeeee.github.io/cornor_assitant/"
+BASE_URL = "https://cornerpeek.zhangshifeng.dev/"
 REPO = "Kaedeeeeeeeeee/cornor_assitant"
 PAGES_WORKFLOW = "pages.yml"
 EXPECTED_PAGES_URL = BASE_URL

@@ -76,7 +76,7 @@ def update_index_html(url: str) -> tuple[str, list[str]]:
 
     url_json = json.dumps(url, ensure_ascii=False)
     if '"installUrl"' not in text:
-        old = '      "url": "https://kaedeeeeeeeeee.github.io/cornor_assitant/",\n'
+        old = '      "url": "https://cornerpeek.zhangshifeng.dev/",\n'
         new = old + f'      "installUrl": {url_json},\n'
         if old not in text:
             raise ValueError("Could not find JSON-LD application url field")
